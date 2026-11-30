@@ -228,3 +228,46 @@ $instNombreCorto = inst_nombre_corto($instNombreFull);
         </form>
     </div>
 </div>
+
+<!-- ============================================ -->
+<!-- MODAL · MODIFICAR / AJUSTAR CANTIDAD          -->
+<!-- ============================================ -->
+<div id="modalAjustarStock" class="modal-backdrop">
+    <div class="modal" style="max-width:460px;">
+        <div class="modal-header">
+            <h3>
+                <?= icon_tag('sliders', 'sliders', 'w-4 h-4') ?>
+                Modificar Cantidad
+            </h3>
+            <button type="button" class="modal-close" onclick="cerrarModalAjustarStock()">&times;</button>
+        </div>
+        <form id="formAjustarStock" style="padding:1.25rem;">
+            <input type="hidden" id="ajustar_id_producto">
+            <p style="font-size:.85rem; margin:0 0 1rem; color:#64748b;">
+                Producto: <strong id="ajustar_producto_label"></strong>
+            </p>
+
+            <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap:.75rem;">
+                <div class="form-group">
+                    <label>Cantidad actual (<span id="ajustar_present_actual">UND</span>)</label>
+                    <input type="text" id="ajustar_cantidad_actual" readonly
+                           style="background:#f1f5f9; color:#475569; font-weight:600; cursor:not-allowed;">
+                </div>
+
+                <div class="form-group">
+                    <label>Cantidad nueva <span class="req">*</span></label>
+                    <input type="number" id="ajustar_cantidad_nueva" min="0" step="0.01" required
+                           placeholder="Ej: 15">
+                </div>
+            </div>
+
+            <div class="modal-footer" style="margin-top:1rem; padding-top:1rem;">
+                <button type="button" class="btn btn-ghost" onclick="cerrarModalAjustarStock()">Cancelar</button>
+                <button type="submit" class="btn btn-primary">
+                    <?= icon_tag('check', 'check', 'w-4 h-4') ?>
+                    <span>Guardar cambio</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

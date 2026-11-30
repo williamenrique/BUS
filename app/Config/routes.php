@@ -107,27 +107,6 @@ return [
     ['path' => '/flota/aceite/i/{inst}/eliminar',       'method' => 'POST', 'handler' => 'ControllerFlota@eliminarRegistroAceite'],
     ['path' => '/flota/aceite/i/{inst}',                'method' => 'GET',  'handler' => 'ControllerFlota@aceite'],
 
-    // // ============================================================
-    // // Flota (compat sin institución)
-    // // ============================================================
-    // ['path' => '/flota',                     'method' => 'GET',  'handler' => 'ControllerFlota@index'],
-    // ['path' => '/flota/listar',              'method' => 'GET',  'handler' => 'ControllerFlota@listar'],
-    // ['path' => '/flota/todas',               'method' => 'GET',  'handler' => 'ControllerFlota@todas'],
-    // ['path' => '/flota/combos',              'method' => 'GET',  'handler' => 'ControllerFlota@combos'],
-    // ['path' => '/flota/obtener/{id}',        'method' => 'GET',  'handler' => 'ControllerFlota@obtener'],
-    // ['path' => '/flota/guardar',             'method' => 'POST', 'handler' => 'ControllerFlota@guardar'],
-    // ['path' => '/flota/actualizar/{id}',     'method' => 'POST', 'handler' => 'ControllerFlota@actualizar'],
-    // ['path' => '/flota/cambiar-status/{id}', 'method' => 'POST', 'handler' => 'ControllerFlota@cambiarStatus'],
-    // ['path' => '/flota/historial/{id}',      'method' => 'GET',  'handler' => 'ControllerFlota@historial'],
-    // ['path' => '/flota/historial/{id}/data', 'method' => 'POST', 'handler' => 'ControllerFlota@historialData'],
-
-    // // ---------- Cambio de Aceite (compat sin institución) ----------
-    // ['path' => '/flota/aceite/status',       'method' => 'GET',  'handler' => 'ControllerFlota@aceiteStatus'],
-    // ['path' => '/flota/aceite/km',           'method' => 'POST', 'handler' => 'ControllerFlota@setKilometraje'],
-    // ['path' => '/flota/aceite/cambio',       'method' => 'POST', 'handler' => 'ControllerFlota@setCambioAceite'],
-    // ['path' => '/flota/aceite/eliminar',     'method' => 'POST', 'handler' => 'ControllerFlota@eliminarRegistroAceite'],
-    // ['path' => '/flota/aceite',              'method' => 'GET',  'handler' => 'ControllerFlota@aceite'],
-
     // ============================================================
     // Flota · Historial de cambios de estado
     // ============================================================
@@ -177,6 +156,7 @@ return [
     ['path' => '/productos/i/{inst}/guardar',             'method' => 'POST', 'handler' => 'ControllerProductos@guardar'],
     ['path' => '/productos/i/{inst}/actualizar/{id}',     'method' => 'POST', 'handler' => 'ControllerProductos@actualizar'],
     ['path' => '/productos/i/{inst}/agregar-stock/{id}',  'method' => 'POST', 'handler' => 'ControllerProductos@agregarStock'],
+    ['path' => '/productos/i/{inst}/ajustar-stock/{id}',  'method' => 'POST', 'handler' => 'ControllerProductos@ajustarStock'],
     ['path' => '/productos/i/{inst}/eliminar/{id}',       'method' => 'POST', 'handler' => 'ControllerProductos@eliminar'],
     ['path' => '/productos/i/{inst}/pdf-por-estado',      'method' => 'GET',  'handler' => 'ControllerProductos@pdfPorEstado'],
 
@@ -212,11 +192,9 @@ return [
     // ============================================================
     // Estación de Servicio
     // ============================================================
-    // Selección de estación al login
     ['path' => '/estacion/seleccionar',           'method' => 'GET',  'handler' => 'ControllerEstacion@seleccionar'],
     ['path' => '/estacion/seleccionar',           'method' => 'POST', 'handler' => 'ControllerEstacion@guardarSeleccion'],
 
-    // Venta (departamento Estación)
     ['path' => '/estacion/registrar',             'method' => 'GET',  'handler' => 'ControllerEstacion@registrar'],
     ['path' => '/estacion/initial-data',          'method' => 'GET',  'handler' => 'ControllerEstacion@initialData'],
     ['path' => '/estacion/update-tasa',           'method' => 'POST', 'handler' => 'ControllerEstacion@updateTasa'],
@@ -228,10 +206,9 @@ return [
     ['path' => '/estacion/reporte-pdf',           'method' => 'POST', 'handler' => 'ControllerEstacion@generarReportePdf'],
     ['path' => '/estacion/tasa-actual',           'method' => 'GET',  'handler' => 'ControllerEstacion@getTasaCurrent'],
     ['path' => '/estacion/litros-reporte',        'method' => 'POST', 'handler' => 'ControllerEstacion@getLitrosReporte'],
-    ['path' => '/estacion/resumen-litros', 'method' => 'POST', 'handler' => 'ControllerEstacion@getResumenLitros'],
-    ['path' => '/estacion/estaciones', 'method' => 'GET', 'handler' => 'ControllerEstacion@getEstaciones'],
+    ['path' => '/estacion/resumen-litros',        'method' => 'POST', 'handler' => 'ControllerEstacion@getResumenLitros'],
+    ['path' => '/estacion/estaciones',            'method' => 'GET',  'handler' => 'ControllerEstacion@getEstaciones'],
 
-    // DataVenta (por asignación de menú, no por departamento)
     ['path' => '/estacion/dataventa',             'method' => 'GET',  'handler' => 'ControllerEstacion@dataventa'],
     ['path' => '/estacion/litros-totales',        'method' => 'GET',  'handler' => 'ControllerEstacion@getLitrosTotales'],
     ['path' => '/estacion/litros-por-fecha',      'method' => 'POST', 'handler' => 'ControllerEstacion@getLitrosPorFecha'],
@@ -247,13 +224,13 @@ return [
     ['path' => '/estacion/reporte-litros',        'method' => 'POST', 'handler' => 'ControllerEstacion@generarReporteLitros'],
     ['path' => '/estacion/data-cierre',           'method' => 'POST', 'handler' => 'ControllerEstacion@getDataCierre'],
 
-    // DataTable paginado (admin)
     ['path' => '/estacion/cierres/listar',        'method' => 'GET',  'handler' => 'ControllerEstacion@listarCierres'],
     ['path' => '/estacion/open-sales/listar',     'method' => 'GET',  'handler' => 'ControllerEstacion@listarVentasAbiertasPaginado'],
     ['path' => '/estacion/ventas-cierre/listar',  'method' => 'GET',  'handler' => 'ControllerEstacion@listarVentasCierre'],
     ['path' => '/estacion/ticket-by-venta/{id}',  'method' => 'POST', 'handler' => 'ControllerEstacion@getTicketByVenta'],
     ['path' => '/estacion/usuarios-por-estacion', 'method' => 'GET',  'handler' => 'ControllerEstacion@usuariosPorEstacion'],
     ['path' => '/estacion/ventas-por-fecha',      'method' => 'POST', 'handler' => 'ControllerEstacion@getVentasPorFecha'],
+
     // ============================================================
     // PDF (centralizado)
     // ============================================================
@@ -261,7 +238,7 @@ return [
     ['path' => '/pdf/ver',     'method' => 'GET',  'handler' => 'ControllerPdf@ver'],
 
     // ============================================================
-    // DASHBOARD (una sola vez, sin duplicados)
+    // DASHBOARD
     // ============================================================
     ['path' => '/dashboard/instituciones',                 'method' => 'GET',  'handler' => 'ControllerDashboard@getInstituciones'],
     ['path' => '/dashboard/almacen',                       'method' => 'GET',  'handler' => 'ControllerDashboard@getAlmacenData'],
@@ -289,30 +266,31 @@ return [
     // ============================================================
     // Backup / Restore (solo depto Sistema)
     // ============================================================
-    ['path' => '/backup',                 'method' => 'GET',  'handler' => 'ControllerBackup@index'],
-    ['path' => '/backup/listar',          'method' => 'GET',  'handler' => 'ControllerBackup@listar'],
-    ['path' => '/backup/stats',           'method' => 'GET',  'handler' => 'ControllerBackup@stats'],
-    ['path' => '/backup/crear',           'method' => 'POST', 'handler' => 'ControllerBackup@crear'],
-    ['path' => '/backup/descargar/{archivo}', 'method' => 'GET',  'handler' => 'ControllerBackup@descargar'],
-    ['path' => '/backup/eliminar/{id}',       'method' => 'POST', 'handler' => 'ControllerBackup@eliminar'],
-    ['path' => '/backup/restaurar',       'method' => 'POST', 'handler' => 'ControllerBackup@restaurar'],
-    ['path' => '/backup/subir',           'method' => 'POST', 'handler' => 'ControllerBackup@subir'],
+    ['path' => '/backup',                   'method' => 'GET',  'handler' => 'ControllerBackup@index'],
+    ['path' => '/backup/listar',            'method' => 'GET',  'handler' => 'ControllerBackup@listar'],
+    ['path' => '/backup/stats',             'method' => 'GET',  'handler' => 'ControllerBackup@stats'],
+    ['path' => '/backup/crear',             'method' => 'POST', 'handler' => 'ControllerBackup@crear'],
+    ['path' => '/backup/descargar/{archivo}','method' => 'GET',  'handler' => 'ControllerBackup@descargar'],
+    ['path' => '/backup/eliminar/{id}',     'method' => 'POST', 'handler' => 'ControllerBackup@eliminar'],
+    ['path' => '/backup/restaurar',         'method' => 'POST', 'handler' => 'ControllerBackup@restaurar'],
+    ['path' => '/backup/subir',             'method' => 'POST', 'handler' => 'ControllerBackup@subir'],
+
     // ============================================================
     // Sistemas · Ficha Técnica y Mantenimiento (multi-institución)
     // ============================================================
-    ['path' => '/sistemas/i/{inst}',                          'method' => 'GET',  'handler' => 'ControllerSistemas@index'],
-    ['path' => '/sistemas/i/{inst}/listar',                   'method' => 'GET',  'handler' => 'ControllerSistemas@listar'],
-    ['path' => '/sistemas/i/{inst}/combos',                   'method' => 'GET',  'handler' => 'ControllerSistemas@combos'],
-    ['path' => '/sistemas/i/{inst}/obtener/{id}',             'method' => 'GET',  'handler' => 'ControllerSistemas@obtener'],
-    ['path' => '/sistemas/i/{inst}/guardar',                  'method' => 'POST', 'handler' => 'ControllerSistemas@guardar'],
-    ['path' => '/sistemas/i/{inst}/actualizar/{id}',          'method' => 'POST', 'handler' => 'ControllerSistemas@actualizar'],
-    ['path' => '/sistemas/i/{inst}/eliminar/{id}',            'method' => 'POST', 'handler' => 'ControllerSistemas@eliminar'],
-    ['path' => '/sistemas/i/{inst}/ficha/{id}',               'method' => 'GET',  'handler' => 'ControllerSistemas@ficha'],
-    ['path' => '/sistemas/i/{inst}/mantenimiento/listar',     'method' => 'GET',  'handler' => 'ControllerSistemas@listarMantenimiento'],
-    ['path' => '/sistemas/i/{inst}/mantenimiento/guardar',    'method' => 'POST', 'handler' => 'ControllerSistemas@guardarMantenimiento'],
-    ['path' => '/sistemas/i/{inst}/mantenimiento/eliminar/{id}','method' => 'POST','handler' => 'ControllerSistemas@eliminarMantenimiento'],
-    ['path' => '/sistemas/i/{inst}/mantenimiento/obtener/{id}',   'method' => 'GET',  'handler' => 'ControllerSistemas@obtenerMantenimiento'],
-    ['path' => '/sistemas/i/{inst}/mantenimiento/actualizar/{id}','method' => 'POST', 'handler' => 'ControllerSistemas@actualizarMantenimiento'],
-    ['path' => '/sistemas/i/{inst}/mantenimiento/cerrar/{id}',    'method' => 'POST', 'handler' => 'ControllerSistemas@cerrarMantenimiento'],
-    ['path' => '/sistemas/i/{inst}/reporte-global',         'method' => 'GET',  'handler' => 'ControllerSistemas@reporteGlobal'],
+    ['path' => '/sistemas/i/{inst}',                            'method' => 'GET',  'handler' => 'ControllerSistemas@index'],
+    ['path' => '/sistemas/i/{inst}/listar',                     'method' => 'GET',  'handler' => 'ControllerSistemas@listar'],
+    ['path' => '/sistemas/i/{inst}/combos',                     'method' => 'GET',  'handler' => 'ControllerSistemas@combos'],
+    ['path' => '/sistemas/i/{inst}/obtener/{id}',               'method' => 'GET',  'handler' => 'ControllerSistemas@obtener'],
+    ['path' => '/sistemas/i/{inst}/guardar',                    'method' => 'POST', 'handler' => 'ControllerSistemas@guardar'],
+    ['path' => '/sistemas/i/{inst}/actualizar/{id}',            'method' => 'POST', 'handler' => 'ControllerSistemas@actualizar'],
+    ['path' => '/sistemas/i/{inst}/eliminar/{id}',              'method' => 'POST', 'handler' => 'ControllerSistemas@eliminar'],
+    ['path' => '/sistemas/i/{inst}/ficha/{id}',                 'method' => 'GET',  'handler' => 'ControllerSistemas@ficha'],
+    ['path' => '/sistemas/i/{inst}/mantenimiento/listar',       'method' => 'GET',  'handler' => 'ControllerSistemas@listarMantenimiento'],
+    ['path' => '/sistemas/i/{inst}/mantenimiento/guardar',      'method' => 'POST', 'handler' => 'ControllerSistemas@guardarMantenimiento'],
+    ['path' => '/sistemas/i/{inst}/mantenimiento/eliminar/{id}','method' => 'POST', 'handler' => 'ControllerSistemas@eliminarMantenimiento'],
+    ['path' => '/sistemas/i/{inst}/mantenimiento/obtener/{id}', 'method' => 'GET',  'handler' => 'ControllerSistemas@obtenerMantenimiento'],
+    ['path' => '/sistemas/i/{inst}/mantenimiento/actualizar/{id}','method' => 'POST','handler' => 'ControllerSistemas@actualizarMantenimiento'],
+    ['path' => '/sistemas/i/{inst}/mantenimiento/cerrar/{id}',  'method' => 'POST', 'handler' => 'ControllerSistemas@cerrarMantenimiento'],
+    ['path' => '/sistemas/i/{inst}/reporte-global',             'method' => 'GET',  'handler' => 'ControllerSistemas@reporteGlobal'],
 ];

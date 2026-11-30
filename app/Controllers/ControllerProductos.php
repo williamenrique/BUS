@@ -172,7 +172,7 @@ class ControllerProductos extends Controller{
     }
 
     /* ============================================================
-       AGREGAR STOCK
+       AGREGAR STOCK (suma a la existencia actual)
        ============================================================ */
     public function agregarStock(string $inst, string $id): void{
         AuthGuard::check();
@@ -198,6 +198,42 @@ class ControllerProductos extends Controller{
             $this->json([
                 'ok'      => true,
                 'message' => "Se agregaron {$cantidad} unidades al stock."
+            ]);
+        });
+    }
+
+    /* ============================================================
+       AJUSTAR STOCK (reemplaza la cantidad actual por la nueva)
+       ============================================================ */
+    public function ajustarStock(string $inst, string $id): void{
+        AuthGuard::check();
+        MenuGuard::check();
+        $instId = inst_actual((int)$inst);
+        $id = (int)$id;
+
+        $d = $this->input();
+        if (!isset($d['cantidad']) || $d['cantidad'] === '' || !is_numeric($d['cantidad'])){
+            $this->json(['ok' => false, 'message' => 'Ingresa una cantidad válida.'], 422);
+            return;
+        }
+
+        $cantidad = (float)$d['cantidad'];
+        if ($cantidad < 0){
+            $this->json(['ok' => false, 'message' => 'La cantidad no puede ser negativa.'], 422);
+            return;
+        }
+
+        $this->safe(function() use ($id, $cantidad, $instId){
+            $m = new ModelProductos();
+            $prod = $m->find($id);
+            if (!$prod){
+                $this->json(['ok' => false, 'message' => 'Producto no encontrado.'], 404);
+                return;
+            }
+            $m->ajustarStock($id, $cantidad, (int)($prod['id_institucion'] ?? $instId));
+            $this->json([
+                'ok'      => true,
+                'message' => "Stock actualizado correctamente a {$cantidad}."
             ]);
         });
     }
@@ -231,7 +267,8 @@ class ControllerProductos extends Controller{
         }
         return $d;
     }
-        /* ============================================================
+
+    /* ============================================================
        PDF · PRODUCTOS POR ESTADO DE STOCK
        ============================================================ */
     public function pdfPorEstado(string $inst = '1'): void{

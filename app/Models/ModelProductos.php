@@ -202,7 +202,7 @@ class ModelProductos extends Model{
     }
 
     /* ============================================================
-       AGREGAR STOCK
+       AGREGAR STOCK (suma a la cantidad existente)
        ============================================================ */
     public function agregarStock(int $id, float $cantidad): bool{
         $rel = $this->fetchOne(
@@ -222,6 +222,32 @@ class ModelProductos extends Model{
         return $this->execute(
             "UPDATE table_alm_relacion_producto
              SET cant_producto = cant_producto + :c
+             WHERE id_producto = :id",
+            ['c' => $cantidad, 'id' => $id]
+        );
+    }
+
+    /* ============================================================
+       AJUSTAR STOCK (fija la nueva cantidad exacta)
+       ============================================================ */
+    public function ajustarStock(int $id, float $cantidad, int $inst = 1): bool{
+        $rel = $this->fetchOne(
+            "SELECT id_producto FROM table_alm_relacion_producto
+             WHERE id_producto = :id LIMIT 1",
+            ['id' => $id]
+        );
+
+        if (!$rel){
+            return $this->execute(
+                "INSERT INTO table_alm_relacion_producto (id_producto, id_proveedor, cant_producto, id_institucion)
+                 VALUES (:id, 1, :c, :inst)",
+                ['id' => $id, 'c' => $cantidad, 'inst' => $inst]
+            );
+        }
+
+        return $this->execute(
+            "UPDATE table_alm_relacion_producto
+             SET cant_producto = :c
              WHERE id_producto = :id",
             ['c' => $cantidad, 'id' => $id]
         );
@@ -264,7 +290,8 @@ class ModelProductos extends Model{
              ORDER BY ubicacion ASC"
         );
     }
-        /* ============================================================
+
+    /* ============================================================
        PRODUCTOS AGRUPADOS POR ESTADO DE STOCK
        ============================================================ */
     public function productosPorEstadoStock(int $inst = 0): array{

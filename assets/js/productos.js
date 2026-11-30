@@ -57,6 +57,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         <button class="action-btn" data-action="stock" data-id="${p.id_producto}" data-producto="${esc(p.producto)}" data-cant="${cant}" title="Agregar stock">
                             <i data-lucide="plus-circle" class="w-4 h-4"></i>
                         </button>
+                        <button class="action-btn" data-action="ajustar" data-id="${p.id_producto}" data-producto="${esc(p.producto)}" data-cant="${cant}" data-present="${esc(present)}" title="Modificar cantidad">
+                            <i data-lucide="sliders" class="w-4 h-4"></i>
+                        </button>
                         <button class="action-btn edit" data-action="editar" data-id="${p.id_producto}" title="Editar">
                             <i data-lucide="pencil" class="w-4 h-4"></i>
                         </button>
@@ -100,6 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
             actualizarBotonPdf();
             bindForm();
             bindStockForm();
+            bindAjustarStockForm();
         } catch (e){
             console.error(e);
             toast('Error al inicializar: ' + e.message, 'error');
@@ -211,7 +215,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         document.addEventListener('keydown', e => {
-            if (e.key === 'Escape'){ cerrarFormulario(); cerrarModalStock(); }
+            if (e.key === 'Escape'){
+                cerrarFormulario();
+                cerrarModalStock();
+                cerrarModalAjustarStock();
+            }
         });
     }
 
@@ -227,7 +235,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const btn = e.target.closest('[data-action]');
             if (!btn) return;
-            const { action, id, producto, cant } = btn.dataset;
+            const { action, id, producto, cant, present } = btn.dataset;
             if (action === 'historial') {
                 window.location.href = `${BASE}despachos/i/${INST}/historial#producto-${id}`;
                 return;
@@ -235,6 +243,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (action === 'editar')   abrirEditar(id);
             if (action === 'eliminar') eliminar(id);
             if (action === 'stock')    abrirModalStock(id, producto, cant);
+            if (action === 'ajustar')  abrirModalAjustarStock(id, producto, cant, present);
         });
     }
 
@@ -422,6 +431,62 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 toast(d.message, 'success');
                 window.cerrarModalStock();
+                dt?.refresh();
+            } catch (err){
+                console.error(err);
+                toast('Error de conexión', 'error');
+            }
+        });
+    }
+
+    /* ============================================================
+       MODAL · MODIFICAR / AJUSTAR CANTIDAD
+       ============================================================ */
+    function abrirModalAjustarStock(id, producto, cantActual, present){
+        const actualNum = Number(cantActual || 0);
+        $('ajustar_id_producto').value = id;
+        $('ajustar_producto_label').textContent = producto;
+        $('ajustar_present_actual').textContent = present || 'UND';
+        $('ajustar_cantidad_actual').value = actualNum.toLocaleString('es-VE');
+        $('ajustar_cantidad_nueva').value = actualNum;
+
+        $('modalAjustarStock').classList.add('open');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => {
+            const inp = $('ajustar_cantidad_nueva');
+            inp?.focus();
+            inp?.select();
+        }, 100);
+    }
+
+    window.cerrarModalAjustarStock = function(){
+        $('modalAjustarStock').classList.remove('open');
+        document.body.style.overflow = '';
+    };
+
+    function bindAjustarStockForm(){
+        $('formAjustarStock')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = $('ajustar_id_producto').value;
+            const raw = $('ajustar_cantidad_nueva').value;
+            const cantidad = parseFloat(raw);
+
+            if (!id || raw === '' || isNaN(cantidad) || cantidad < 0){
+                toast('Ingresa una cantidad válida (0 o mayor).', 'error');
+                return;
+            }
+
+            try{
+                const d = await fetchJSON(`${API}/ajustar-stock/${id}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ cantidad })
+                });
+
+                if (!d.ok){ toast(d.message || 'Error', 'error'); return; }
+
+                toast(d.message, 'success');
+                window.cerrarModalAjustarStock();
                 dt?.refresh();
             } catch (err){
                 console.error(err);
