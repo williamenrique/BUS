@@ -115,6 +115,17 @@ return [
     ['path' => '/flota/status/i/{inst}/combos',  'method' => 'GET',  'handler' => 'ControllerFlotaStatus@combos'],
 
     // ============================================================
+        // Flota · Escaneo de Unidades (multi-institución)
+        // ============================================================
+        ['path' => '/flota/escaneo/i/{inst}',                'method' => 'GET',  'handler' => 'ControllerEscaneo@index'],
+        ['path' => '/flota/escaneo/i/{inst}/listar',         'method' => 'GET',  'handler' => 'ControllerEscaneo@listar'],
+        ['path' => '/flota/escaneo/i/{inst}/todas',          'method' => 'GET',  'handler' => 'ControllerEscaneo@todas'],
+        ['path' => '/flota/escaneo/i/{inst}/obtener/{id}',   'method' => 'GET',  'handler' => 'ControllerEscaneo@obtener'],
+        ['path' => '/flota/escaneo/i/{inst}/guardar',        'method' => 'POST', 'handler' => 'ControllerEscaneo@guardar'],
+        ['path' => '/flota/escaneo/i/{inst}/actualizar/{id}', 'method' => 'POST', 'handler' => 'ControllerEscaneo@actualizar'],
+        ['path' => '/flota/escaneo/i/{inst}/eliminar/{id}',  'method' => 'POST', 'handler' => 'ControllerEscaneo@eliminar'],
+
+        // ============================================================
     // Menú (admin)
     // ============================================================
     ['path' => '/menu',                            'method' => 'GET',  'handler' => 'ControllerMenu@index'],

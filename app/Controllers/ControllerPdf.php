@@ -39,7 +39,7 @@ class ControllerPdf extends Controller
             'bienes_reporte',
             'sistemas_ficha',
             'sistemas_global',
-            'flota_hoja_vida', 'flota_operatividad', 'flota_aceite',
+                    'flota_hoja_vida', 'flota_operatividad', 'flota_aceite', 'flota_escaneo',
             'estacion_reporte_dia', 'estacion_litros',
             'publico_movimientos', 'publico_ventas_estacion', 'publico_aceite',
         ];
